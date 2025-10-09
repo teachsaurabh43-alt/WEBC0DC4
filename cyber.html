@@ -1,0 +1,461 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBC0DC - Elite Hacking Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background: #000;
+            color: #0f0;
+            overflow-x: hidden;
+        }
+
+        #binary-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        header {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 3px solid #0f0;
+            box-shadow: 0 0 20px #0f0;
+        }
+
+        .banner {
+            background: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b') no-repeat center;
+            background-size: cover;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #0f0;
+            text-shadow: 0 0 15px #0f0;
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 4px;
+            border-bottom: 2px solid #0f0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 15px #0f0;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: #0f0;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: #0f0;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00ff00;
+            text-shadow: 0 0 8px #00ff00;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            text-align: center;
+            text-shadow: 0 0 10px #0f0;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .service-card {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 1.2rem;
+            border: 2px solid #0f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px #0f0;
+        }
+
+        .service-card img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 0.8rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.85);
+            padding-top: 40px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: rgba(20, 20, 20, 0.95);
+            margin: 5% auto;
+            padding: 1.5rem;
+            border: 2px solid #0f0;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #0f0;
+            animation: slideIn 0.3s ease;
+        }
+
+        .close {
+            color: #0f0;
+            float: right;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #00ff00;
+            cursor: pointer;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        input {
+            padding: 0.6rem;
+            background: #111;
+            color: #0f0;
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        button {
+            padding: 0.6rem;
+            background: #0f0;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #00ff00;
+        }
+
+        #whatsapp-btn {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: #25D366;
+            color: white;
+            padding: 0.8rem;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #25D366;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        #whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.95);
+            color: #0f0;
+            border-top: 3px solid #0f0;
+        }
+
+        .footer-img {
+            width: 180px;
+            height: auto;
+            border-radius: 50%;
+            border: 3px solid #0f0;
+            margin: 1rem auto;
+            display: block;
+            box-shadow: 0 0 15px #0f0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); }
+            to { transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .banner { font-size: 1.5rem; height: 200px; }
+            h2 { font-size: 1.5rem; }
+            .service-card { padding: 1rem; }
+            .service-card img { width: 50px; height: 50px; }
+            .service-card h3 { font-size: 1.1rem; }
+            .service-card p { font-size: 0.8rem; }
+            .modal-content { width: 95%; }
+            nav a { font-size: 0.9rem; margin: 0 0.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.8rem; }
+            .banner { font-size: 1.2rem; height: 150px; }
+            h2 { font-size: 1.3rem; }
+            .service-card img { width: 40px; height: 40px; }
+            .footer-img { width: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="binary-rain"></canvas>
+
+    <header>
+        <div class="banner">WEBC0DC - Unleash the Code</div>
+        <h1>WEBC0DC</h1>
+        <p>Owned by Pandey Saurabh | Elite Ethical Hacking Solutions</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="home">
+        <h2>Welcome to WEBC0DC</h2>
+        <p style="text-align: center;">Your ultimate destination for cutting-edge ethical hacking, cybersecurity, and IT solutions. Trust Pandey Saurabh for secure and professional services.</p>
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card" data-service="Ethical Hacking">
+                <img src="https://img.icons8.com/ios-filled/50/lock.png" alt="Ethical Hacking Icon">
+                <h3>Ethical Hacking</h3>
+                <p>Penetration testing and vulnerability assessments to secure your systems.</p>
+            </div>
+            <div class="service-card" data-service="Color Prediction Hack">
+                <img src="https://img.icons8.com/ios-filled/50/color-wheel.png" alt="Color Prediction Icon">
+                <h3>Color Prediction Hack</h3>
+                <p>Advanced algorithms to analyze and predict outcomes in color-based systems.</p>
+            </div>
+            <div class="service-card" data-service="Malware Attacking">
+                <img src="https://img.icons8.com/ios-filled/50/virus.png" alt="Malware Icon">
+                <h3>Malware Attacking</h3>
+                <p>Controlled malware simulations to test and strengthen your defenses.</p>
+            </div>
+            <div class="service-card" data-service="Phishing Attack">
+                <img src="https://img.icons8.com/ios-filled/50/fish.png" alt="Phishing Icon">
+                <h3>Phishing Attack</h3>
+                <p>Simulated phishing campaigns to train and protect against social engineering.</p>
+            </div>
+            <div class="service-card" data-service="Social Media Hacking">
+                <img src="https://img.icons8.com/ios-filled/50/instagram-new.png" alt="Social Media Icon">
+                <h3>Social Media Hacking</h3>
+                <p>Ethical hacking services for Instagram, Twitter, and other platforms.</p>
+            </div>
+            <div class="service-card" data-service="Web Development & IT Solutions">
+                <img src="https://img.icons8.com/ios-filled/50/code.png" alt="Web Development Icon">
+                <h3>Web Development & IT Solutions</h3>
+                <p>Custom websites, apps, and IT solutions tailored to your needs.</p>
+            </div>
+        </div>
+
+        <h2>SMM Panel</h2>
+        <div class="service-grid">
+            <div class="service-card" id="insta-boost">
+                <img src="https://img.icons8.com/ios-filled/50/instagram-new.png" alt="Instagram Boost Icon">
+                <h3>Instagram Boosting & Follower Increase</h3>
+                <p>Boost your Instagram presence with our premium SMM services.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p style="text-align: center;">Reach out to Pandey Saurabh for inquiries via WhatsApp.</p>
+    </section>
+
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Service Request</h2>
+            <form id="serviceForm">
+                <input type="hidden" id="serviceName">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="text" id="pincode" placeholder="Pincode" required>
+                <input type="text" id="address" placeholder="Address" required>
+                <input type="text" id="state" placeholder="State" required>
+                <input type="text" id="city" placeholder="City" required>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <a id="whatsapp-btn" href="https://wa.me/9687626894" target="_blank">Chat on WhatsApp</a>
+
+    <footer>
+        <img class="footer-img" src="file:///C:/Users/admin/Downloads/WhatsApp%20Image%202025-10-09%20at%202.54.29%20AM.jpeg" alt="Pandey Saurabh">
+        <p>&copy; 2025 WEBC0DC. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Binary Rain Effect
+        const canvas = document.getElementById('binary-rain');
+        const ctx = canvas.getContext('2d');
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+
+        const chars = '01';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+                    drops[i] = 0;
+
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 33);
+
+        // Modal Functionality
+        const modal = document.getElementById('serviceModal');
+        const closeBtn = document.getElementsByClassName('close')[0];
+        const serviceCards = document.querySelectorAll('.service-card:not(#insta-boost)');
+        const modalTitle = document.getElementById('modalTitle');
+        const serviceNameInput = document.getElementById('serviceName');
+        const serviceForm = document.getElementById('serviceForm');
+
+        serviceCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const service = card.getAttribute('data-service');
+                modalTitle.textContent = `${service} Request`;
+                serviceNameInput.value = service;
+                modal.style.display = 'block';
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        serviceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const service = serviceNameInput.value;
+            const name = document.getElementById('name').value;
+            const pincode = document.getElementById('pincode').value;
+            const address = document.getElementById('address').value;
+            const state = document.getElementById('state').value;
+            const city = document.getElementById('city').value;
+
+            const message = `I want ${service}. Name: ${name}, Pincode: ${pincode}, Address: ${address}, State: ${state}, City: ${city}`;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/9687626894?text=${encodedMessage}`, '_blank');
+
+            modal.style.display = 'none';
+            serviceForm.reset();
+        });
+
+        // Instagram Boost Redirect
+        document.getElementById('insta-boost').addEventListener('click', function() {
+            window.open('https://teachsaurabh43-alt.github.io/WEBC0DC/', '_blank');
+        });
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.height = window.innerHeight;
+            canvas.width = window.innerWidth;
+        });
+    </script>
+</body>
+</html>
